@@ -1,233 +1,67 @@
-import React, { useState, useMemo } from "react";
-import { blogPosts } from "../../data/BlogEntry";
-import { BlogPost, PillarId } from "../../types/blog";
+"use client";
+
+import { useState } from "react";
 import Link from "next/link";
-import {
-  HiSearch,
-  HiBookOpen,
-  HiCalendar,
-  HiTerminal,
-  HiArrowRight,
-  HiChevronDown,
-  HiCloud,
-  HiShieldCheck,
-  HiChip,
-} from "react-icons/hi";
+import { HiArrowRight, HiSearch } from "react-icons/hi";
+import type { BlogPost } from "../../types/blog";
 
-const POSTS_PER_PAGE = 10;
+export default function Blogs({ posts }: { posts: BlogPost[] }) {
+  const [search, setSearch] = useState("");
+  const query = search.trim().toLowerCase();
+  const results = posts.filter((post) =>
+    [post.title, post.summary, ...post.tags].some((value) =>
+      value.toLowerCase().includes(query),
+    ),
+  );
 
-const PILLARS: Record<PillarId, { icon: React.ReactNode; label: string; color: string; borderColor: string; hoverBorder: string; bg: string }> = {
-  availability: {
-    icon: <HiCloud className="w-4 h-4" />,
-    label: "Distributed Systems",
-    color: "text-cyan-400",
-    borderColor: "border-l-cyan-500/50",
-    hoverBorder: "hover:border-cyan-500/30",
-    bg: "bg-cyan-500/10"
-  },
-  observability: {
-    icon: <HiShieldCheck className="w-4 h-4" />,
-    label: "Observability",
-    color: "text-indigo-400",
-    borderColor: "border-l-indigo-500/50",
-    hoverBorder: "hover:border-indigo-500/30",
-    bg: "bg-indigo-500/10"
-  },
-  hpc: {
-    icon: <HiChip className="w-4 h-4" />,
-    label: "HPC & Systems",
-    color: "text-red-400",
-    borderColor: "border-l-red-500/50",
-    hoverBorder: "hover:border-red-500/30",
-    bg: "bg-red-500/10"
+  if (posts.length === 0) {
+    return <p className="text-sm text-zinc-400">No posts yet.</p>;
   }
-};
-
-const BlogPage: React.FC = () => {
-  const [searchTerm, setSearchTerm] = useState("");
-  const [selectedPillar, setSelectedPillar] = useState<PillarId | null>(null);
-  const [visibleCount, setVisibleCount] = useState(POSTS_PER_PAGE);
-
-  const filteredPosts = useMemo(() => {
-    return blogPosts
-      .filter((post) => {
-        const matchesSearch =
-          post.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-          post.content.toLowerCase().includes(searchTerm.toLowerCase()) ||
-          post.tags.some((tag) =>
-            tag.toLowerCase().includes(searchTerm.toLowerCase()),
-          );
-
-        const matchesPillar = !selectedPillar || post.pillarId === selectedPillar;
-
-        return matchesSearch && matchesPillar;
-      })
-      .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
-  }, [searchTerm, selectedPillar]);
-
-  const displayedPosts = useMemo(() => {
-    return filteredPosts.slice(0, visibleCount);
-  }, [filteredPosts, visibleCount]);
-
-  const getPageIdFromUrl = (url: string) => {
-    const cleanUrl = url.split("?")[0];
-    const parts = cleanUrl.split("/");
-    const lastPart = parts[parts.length - 1];
-    const idMatch = lastPart.match(/([a-f0-9]{32})/i);
-    return idMatch ? idMatch[1] : lastPart;
-  };
 
   return (
-    <div className="max-w-4xl mx-auto w-full space-y-10">
-      {/* TOP CONTROLS: Search & Pillars Side-by-Side */}
-      <div className="flex flex-col lg:flex-row items-center gap-4">
-        {/* Unified Search Bar */}
-        <div className="glass-panel p-1.5 flex items-center gap-3 border-l-4 border-l-zinc-500/50 group focus-within:border-l-zinc-400 transition-all flex-1 w-full">
-          <div className="pl-3 text-zinc-400/50 group-focus-within:text-zinc-400 transition-colors">
-            <HiTerminal className="w-4 h-4" />
-          </div>
-          <div className="relative flex-1">
-            <HiSearch className="absolute left-0 top-1/2 -translate-y-1/2 text-gray-500 group-focus-within:text-zinc-400 transition-colors w-4 h-4" />
-            <input
-              type="text"
-              placeholder="grep content..."
-              value={searchTerm}
-              onChange={(e) => {
-                setSearchTerm(e.target.value);
-                setVisibleCount(POSTS_PER_PAGE);
-              }}
-              className="w-full pl-6 pr-4 py-2 bg-transparent text-gray-200 focus:outline-none font-mono text-xs placeholder:text-gray-600"
-            />
-          </div>
-        </div>
+    <div className="space-y-6">
+      <label className="glass-panel flex max-w-md items-center gap-3 px-4 focus-within:border-zinc-400">
+        <span className="sr-only">Search posts</span>
+        <HiSearch aria-hidden="true" className="shrink-0 text-zinc-400" />
+        <input
+          type="search"
+          placeholder="Search posts and tags"
+          value={search}
+          onChange={(event) => setSearch(event.target.value)}
+          className="w-full bg-transparent py-3 text-sm text-zinc-100 outline-none placeholder:text-zinc-400"
+        />
+      </label>
 
-        {/* Pillar Chips - Horizontal */}
-        <div className="flex flex-wrap items-center justify-center gap-2 shrink-0">
-          <button
-            onClick={() => {
-              setSelectedPillar(null);
-              setVisibleCount(POSTS_PER_PAGE);
-            }}
-            className={`px-3 py-2 rounded-full text-[10px] font-mono transition-all border ${
-              !selectedPillar
-                ? "bg-white/10 text-white border-white/20 shadow-[0_0_15px_rgba(255,255,255,0.05)]"
-                : "text-gray-500 border-white/5 hover:text-gray-300 hover:bg-white/5"
-            }`}
-          >
-            all_domains
-          </button>
-          {(Object.entries(PILLARS) as [PillarId, typeof PILLARS['hpc']][]).map(([id, data]) => (
-            <button
-              key={id}
-              onClick={() => {
-                setSelectedPillar(id === selectedPillar ? null : id);
-                setVisibleCount(POSTS_PER_PAGE);
-              }}
-              className={`flex items-center gap-2 px-3 py-2 rounded-full text-[10px] font-mono transition-all border ${
-                selectedPillar === id
-                  ? `${data.bg} ${data.color} border-white/10 shadow-[0_0_15px_rgba(255,255,255,0.05)]`
-                  : "text-gray-500 border-white/5 hover:text-gray-300 hover:bg-white/5"
-              }`}
-            >
-              <span className={selectedPillar === id ? "opacity-100" : "opacity-50"}>
-                {React.cloneElement(data.icon as React.ReactElement<{ className?: string }>, { className: "w-3 h-3" })}
-              </span>
-              <span>{data.label.toLowerCase()}</span>
-            </button>
-          ))}
-        </div>
-      </div>
-
-      {/* CENTERED CONTENT - Blog Rows */}
-      <div className="w-full">
-        <div className="space-y-4">
-          {displayedPosts.length > 0 ? (
-            <div className="space-y-3">
-              {displayedPosts.map((post) => {
-                const pillar = post.pillarId ? PILLARS[post.pillarId] : null;
-                return (
-                  <Link
-                    key={post.url}
-                    href={`/blog/${getPageIdFromUrl(post.url)}`}
-                    className="block group"
-                  >
-                    <div className={`glass-panel p-5 flex flex-col md:flex-row md:items-center justify-between gap-6 hover:bg-white/[0.08] transition-all duration-300 group border-l-4 ${pillar ? `${pillar.borderColor} ${pillar.hoverBorder}` : "border-l-zinc-500/50 hover:border-zinc-500/30"}`}>
-                      <div className="flex items-center gap-6 flex-1 min-w-0">
-                        <div className={`hidden sm:flex p-3 rounded-xl bg-white/5 border border-white/5 group-hover:bg-white/10 transition-all shrink-0 ${pillar ? pillar.color : "text-zinc-400/70"}`}>
-                          {pillar ? React.cloneElement(pillar.icon as React.ReactElement<{ className?: string }>, { className: "w-6 h-6" }) : <HiBookOpen className="h-6 w-6" />}
-                        </div>
-                        <div className="min-w-0 flex-1">
-                          <div className="flex items-center gap-3 mb-1">
-                            {pillar && (
-                              <span className={`text-[10px] font-bold uppercase tracking-[0.2em] ${pillar.color} opacity-80`}>
-                                {pillar.label}
-                              </span>
-                            )}
-                            <span className="text-[10px] font-mono text-gray-600 uppercase tracking-widest flex items-center gap-1">
-                              <HiCalendar className="w-3 h-3" />
-                              {new Date(post.date).toLocaleDateString(undefined, {
-                                month: "short",
-                                day: "2-digit",
-                                year: "numeric"
-                              })}
-                            </span>
-                          </div>
-                          <h2 className="text-lg font-bold text-gray-200 group-hover:text-white transition-colors truncate">
-                            {post.title}
-                          </h2>
-                          
-                          <div className="mt-2 flex flex-wrap gap-2">
-                            {post.tags.map((tag) => (
-                              <span
-                                key={tag}
-                                className={`text-[9px] font-mono px-2 py-0.5 rounded bg-white/5 text-gray-500 group-hover:text-gray-400 transition-colors uppercase`}
-                              >
-                                #{tag.toLowerCase()}
-                              </span>
-                            ))}
-                          </div>
-
-                          <div className="max-h-0 overflow-hidden group-hover:max-h-24 transition-all duration-500 ease-in-out">
-                            <p className="text-gray-400 text-sm leading-relaxed mt-4 line-clamp-2 italic border-l-2 border-white/10 pl-4">
-                              {post.content}
-                            </p>
-                          </div>
-                        </div>
-                      </div>
-
-                      <div className="flex items-center gap-4 shrink-0 justify-end border-t md:border-t-0 border-white/5 pt-4 md:pt-0">
-                        <div className={`flex items-center gap-2 text-xs font-bold uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-all translate-x-4 group-hover:translate-x-0 ${pillar ? pillar.color : "text-zinc-500"}`}>
-                          <span>OPEN_LOG</span>
-                          <HiArrowRight className="w-4 h-4" />
-                        </div>
-                      </div>
-                    </div>
-                  </Link>
-                );
-              })}
-            </div>
-          ) : (
-            <div className="glass-panel p-20 text-center font-mono text-gray-500">
-              <p className="text-sm">404: NO_RECORDS_FOUND</p>
-            </div>
-          )}
-
-          {/* LOAD MORE BUTTON */}
-          {filteredPosts.length > visibleCount && (
-            <div className="flex justify-center pt-10">
-              <button
-                onClick={() => setVisibleCount((prev) => prev + POSTS_PER_PAGE)}
-                className="flex items-center gap-3 px-8 py-3 bg-white/5 border border-white/10 rounded-full text-xs font-bold uppercase tracking-[0.2em] text-gray-400 hover:text-white hover:bg-white/10 hover:border-zinc-500/30 transition-all group"
+      {results.length === 0 ? (
+        <p role="status" className="text-sm text-zinc-400">No posts match your search.</p>
+      ) : (
+        <ul className="space-y-4">
+          {results.map((post) => (
+            <li key={post.slug}>
+              <Link
+                href={`/blog/${post.slug}`}
+                className="glass-panel group flex items-start gap-4 p-5 hover:border-white/25 hover:bg-white/10 sm:p-6"
               >
-                <span>Load_More_Entries</span>
-                <HiChevronDown className="w-4 h-4 group-hover:translate-y-1 transition-transform" />
-              </button>
-            </div>
-          )}
-        </div>
-      </div>
+                <div className="min-w-0 flex-1">
+                  <time dateTime={post.date} className="mb-2 block text-xs text-zinc-400">
+                    {post.date}
+                  </time>
+                  <h2 className="text-lg font-bold text-zinc-100">{post.title}</h2>
+                  <p className="mt-2 text-sm leading-relaxed text-zinc-300">{post.summary}</p>
+                  <ul aria-label="Tags" className="mt-4 flex flex-wrap gap-2">
+                    {post.tags.map((tag) => (
+                      <li key={tag} className="rounded bg-white/5 px-2 py-1 text-xs text-zinc-400">
+                        {tag}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <HiArrowRight aria-hidden="true" className="mt-1 shrink-0 text-zinc-400 group-hover:text-white" />
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
   );
-};
-
-export default BlogPage;
+}

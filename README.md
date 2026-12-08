@@ -6,7 +6,6 @@
 - **Frontend Library:** [React 19](https://react.dev/)
 - **Styling:** [Tailwind CSS 4](https://tailwindcss.com/)
 - **Language:** [TypeScript](https://www.typescriptlang.org/)
-- **CMS:** [Notion API](https://developers.notion.com/) (via [react-notion-x](https://github.com/NotionX/react-notion-x))
 - **Icons:** [React Icons](https://react-icons.github.io/react-icons/)
 
 ## 📝 Project Structure
@@ -15,13 +14,20 @@ The project follows a modular architecture for better maintainability and scalab
 
 - **`src/app/`**: Next.js App Router pages, layouts, and global styles.
 - **`src/components/`**: Categorized React components:
-  - `ui/`: Atomic, reusable UI elements (NameCard, Skill, etc.).
-  - `sections/`: Main page sections (AboutMe, Blogs, Resume).
-  - `notion/`: Notion-specific rendering logic and layouts.
-- **`src/data/`**: Static data files (BlogEntry, EmploymentEntry).
+  - `ui/`: Reusable UI elements such as NameCard.
+  - `sections/`: Main page sections (AboutMe, Blogs, EmploymentHistory, Skills).
+- **`src/content/blog/`**: Self-hosted articles.
+- **`src/data/`**: Blog registry and other site data.
 - **`src/types/`**: Centralized TypeScript interfaces and types.
-- **`src/hooks/`**: Custom React hooks (e.g., `useScroll` for scroll detection).
 - **`public/`**: Static assets like profile images and icons.
+
+## Publishing a blog post
+
+1. Add a TSX file under `src/content/blog/`. Follow the NUMA project example by exporting `metadata` and a default component for the article body.
+2. Register the component and its metadata in `src/data/BlogEntry.tsx`. Use a unique URL slug and a date in `YYYY-MM-DD` format.
+3. Run `npm run dev` and preview the index at `/blog` and the article at `/blog/<slug>`.
+
+The production build pre-renders registered articles. The blog index accepts a `tag` query parameter. Use the `HPC`, `Distributed Systems`, or `Observability` tag to include an article in the corresponding About Me topic. Any images or downloads can be kept under `public/` and served by the same site.
 
 ## 📄 License
 
