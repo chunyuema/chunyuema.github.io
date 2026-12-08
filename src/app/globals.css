@@ -18,7 +18,6 @@
 
 body {
   color: rgb(var(--foreground-rgb));
-  background: #0A0A12;
   font-family: 'JetBrains Mono', monospace;
 }
 

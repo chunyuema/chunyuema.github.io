@@ -31,7 +31,7 @@ export default async function BlogPostPage({ params }: BlogPageProps) {
   const { metadata, Content } = getEntry(slug);
 
   return (
-    <main className="mx-auto min-h-screen max-w-3xl px-6 py-12 sm:py-16">
+    <main className="mx-auto max-w-3xl px-6 pb-12 pt-8">
       <Link href="/blog" className="text-sm text-zinc-400 hover:text-white">
         ← Back to blog
       </Link>

@@ -1,4 +1,4 @@
-import { Suspense } from "react";
+import SiteHeader from "../components/ui/SiteHeader";
 import { blogEntries } from "../data/BlogEntry";
 import HomeContent from "./HomeContent";
 
@@ -10,14 +10,15 @@ export default async function Home({
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 }) {
   const { tab } = await searchParams;
-  const initialTab =
+  const activeTab =
     typeof tab === "string" && ["aboutMe", "experience", "skills"].includes(tab)
       ? tab
       : "aboutMe";
 
   return (
-    <Suspense fallback={<div>Loading...</div>}>
-      <HomeContent initialTab={initialTab} blogTags={blogTags} hasBlogPosts={blogEntries.length > 0} />
-    </Suspense>
+    <>
+      <SiteHeader activeSection={activeTab} hasBlogPosts={blogEntries.length > 0} />
+      <HomeContent activeTab={activeTab} blogTags={blogTags} />
+    </>
   );
 }

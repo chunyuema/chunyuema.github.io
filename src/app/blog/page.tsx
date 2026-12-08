@@ -22,11 +22,8 @@ export default async function BlogIndex({
     .sort((first, second) => second.date.localeCompare(first.date));
 
   return (
-    <main className="mx-auto min-h-screen max-w-4xl px-6 py-12 sm:py-16">
-      <Link href="/" className="text-sm text-zinc-400 hover:text-white">
-        ← Home
-      </Link>
-      <header className="mb-9 mt-8">
+    <main className="mx-auto max-w-4xl px-6 pb-12 pt-8">
+      <header className="mb-9">
         <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">Blog</h1>
         <p className="mt-3 text-zinc-400">
           Personal projects and technical notes on high-performance computing and systems.
