@@ -23,12 +23,7 @@ export default async function BlogIndex({
 
   return (
     <main className="mx-auto max-w-4xl px-6 pb-12 pt-8">
-      <header className="mb-9">
-        <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">Blog</h1>
-        <p className="mt-3 text-zinc-400">
-          Personal projects and technical notes on high-performance computing and systems.
-        </p>
-      </header>
+      <h1 className="sr-only">Blog</h1>
       {selectedTag && (
         <div className="mb-6 flex flex-wrap items-center gap-3 text-sm">
           <p className="text-zinc-300">Tag <span className="font-bold">{selectedTag}</span></p>
@@ -37,7 +32,7 @@ export default async function BlogIndex({
           </Link>
         </div>
       )}
-      <Blogs posts={posts} />
+      <Blogs key={selectedTag} posts={posts} />
     </main>
   );
 }
