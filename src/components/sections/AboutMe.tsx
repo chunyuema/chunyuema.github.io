@@ -1,9 +1,11 @@
 import React, { useState } from "react";
+import Link from "next/link";
 import NameCard from "../ui/NameCard";
 import { HiCloud, HiShieldCheck, HiChip, HiX } from "react-icons/hi";
 
 interface PillarData {
     id: string;
+    blogTag: string;
     title: string;
     description: string;
     longDescription: string[];
@@ -13,12 +15,13 @@ interface PillarData {
     glowColor: string;
 }
 
-const AboutMe: React.FC = () => {
+const AboutMe: React.FC<{ blogTags: string[] }> = ({ blogTags }) => {
     const [selectedPillar, setSelectedPillar] = useState<PillarData | null>(null);
 
     const pillars: PillarData[] = [
         {
             id: "availability",
+            blogTag: "Distributed Systems",
             title: "Distributed Systems & Cloud Infrastructure",
             description: "Architecting resilient, global-scale services that thrive in decentralized complexity.",
             longDescription: [
@@ -32,6 +35,7 @@ const AboutMe: React.FC = () => {
         },
         {
             id: "observability",
+            blogTag: "Observability",
             title: "Observability & Systems Reliability (SRE)",
             description: "Transforming raw telemetry into actionable insights for proactive, end-to-end system reliability.",
             longDescription: [
@@ -45,6 +49,7 @@ const AboutMe: React.FC = () => {
         },
         {
             id: "hpc",
+            blogTag: "HPC",
             title: "High-Performance Computing (HPC)",
             description: "Bridging the gap between software and silicon with hardware-optimal execution.",
             longDescription: [
@@ -57,6 +62,10 @@ const AboutMe: React.FC = () => {
             glowColor: "rgba(248,113,113,0.2)"
         }
     ];
+
+    const hasMatchingPosts = selectedPillar && blogTags.some(
+        (tag) => tag.toLowerCase() === selectedPillar.blogTag.toLowerCase(),
+    );
 
     // Helper to render bold text in descriptions
     const renderDescription = (text: string) => {
@@ -252,18 +261,21 @@ const AboutMe: React.FC = () => {
                                 </div>
                             </div>
 
-                            <div className="mt-2 pt-4 border-t border-white/10 flex justify-end">
-                                <button 
-                                    onClick={() => setSelectedPillar(null)}
-                                    className={`px-6 py-2 rounded-full ${
-                                        selectedPillar.id === 'availability' ? 'bg-cyan-500/10 text-cyan-400 border-cyan-500/20' :
-                                        selectedPillar.id === 'observability' ? 'bg-indigo-500/10 text-indigo-400 border-indigo-500/20' :
-                                        'bg-red-500/10 text-red-400 border-red-500/20'
-                                    } text-sm font-bold transition-all border`}
-                                >
-                                    Back to Overview
-                                </button>
-                            </div>
+                            {hasMatchingPosts && (
+                                <div className="mt-2 pt-4 border-t border-white/10 flex justify-end">
+                                    <Link
+                                        href={{ pathname: "/blog", query: { tag: selectedPillar.blogTag } }}
+                                        onClick={() => setSelectedPillar(null)}
+                                        className={`px-6 py-2 rounded-full ${
+                                            selectedPillar.id === 'availability' ? 'bg-cyan-500/10 text-cyan-400 border-cyan-500/20' :
+                                            selectedPillar.id === 'observability' ? 'bg-indigo-500/10 text-indigo-400 border-indigo-500/20' :
+                                            'bg-red-500/10 text-red-400 border-red-500/20'
+                                        } text-sm font-bold transition-all border`}
+                                    >
+                                        See blogs
+                                    </Link>
+                                </div>
+                            )}
                         </div>
                     </div>
                 </div>

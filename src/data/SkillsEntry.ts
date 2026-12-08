@@ -124,5 +124,3 @@ export const skillThemes: SkillTheme[] = [
     ],
   },
 ];
-
-export const currentlyExploring = [];

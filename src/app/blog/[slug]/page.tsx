@@ -1,60 +1,52 @@
-import * as React from 'react';
-import { NotionAPI } from 'notion-client';
-import Link from 'next/link';
-import { HiArrowLeft } from 'react-icons/hi';
-import { blogPosts } from '../../../data/BlogEntry';
-import BlogPostLayout from '../../../components/notion/BlogPostLayout';
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { blogEntries } from "../../../data/BlogEntry";
 
-const notion = new NotionAPI();
+type BlogPageProps = { params: Promise<{ slug: string }> };
 
-type Params = Promise<{ slug: string }>;
+export function generateStaticParams() {
+  return blogEntries.map(({ metadata }) => ({ slug: metadata.slug }));
+}
 
-const getPageIdFromUrl = (url: string) => {
-  const cleanUrl = url.split('?')[0];
-  const parts = cleanUrl.split("/");
-  const lastPart = parts[parts.length - 1];
-  const idMatch = lastPart.match(/([a-f0-9]{32})/i);
-  return idMatch ? idMatch[1] : lastPart;
-};
+export const dynamicParams = false;
 
-export default async function NotionPage(props: { params: Params }) {
-  const { slug } = await props.params;
-  
-  // Find the post metadata
-  const post = blogPosts.find(p => getPageIdFromUrl(p.url) === slug);
+function getEntry(slug: string) {
+  const entry = blogEntries.find(({ metadata }) => metadata.slug === slug);
+  if (!entry) notFound();
+  return entry;
+}
 
-  try {
-    const recordMap = await notion.getPage(slug);
+export async function generateMetadata({ params }: BlogPageProps) {
+  const { slug } = await params;
+  const { metadata } = getEntry(slug);
 
-    if (!recordMap) {
-      throw new Error('No recordMap returned');
-    }
+  return {
+    title: `${metadata.title} | Chunyue Ma`,
+    description: metadata.summary,
+  };
+}
 
-    return (
-      <BlogPostLayout 
-        post={post} 
-        recordMap={recordMap} 
-        slug={slug} 
-      />
-    );
-  } catch (error) {
-    console.error('Error fetching notion page:', error);
-    return (
-      <div className="container mx-auto py-10 px-4 max-w-4xl h-[calc(100vh-4rem)] flex flex-col">
-        <div className="mb-6 shrink-0">
-          <Link 
-            href="/?tab=blogs" 
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-white/5 border border-white/10 text-gray-400 hover:text-white hover:bg-white/10 transition-all group"
-          >
-            <HiArrowLeft className="group-hover:-translate-x-1 transition-transform" />
-            <span>Back to Blogs</span>
-          </Link>
+export default async function BlogPostPage({ params }: BlogPageProps) {
+  const { slug } = await params;
+  const { metadata, Content } = getEntry(slug);
+
+  return (
+    <main className="mx-auto min-h-screen max-w-3xl px-6 py-12 sm:py-16">
+      <Link href="/blog" className="text-sm text-zinc-400 hover:text-white">
+        ← Back to blog
+      </Link>
+      <article>
+        <header className="mb-9 mt-8 space-y-3 border-b border-white/10 pb-8">
+          <time dateTime={metadata.date} className="block text-sm text-zinc-400">
+            {metadata.date}
+          </time>
+          <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">{metadata.title}</h1>
+          <p className="leading-relaxed text-zinc-400">{metadata.summary}</p>
+        </header>
+        <div className="space-y-8 leading-relaxed text-zinc-300">
+          <Content />
         </div>
-        <div className="flex-1 glass-panel p-10 flex flex-col items-center justify-center text-center">
-          <h1 className="text-3xl font-bold mb-4 neon-text">Post not found</h1>
-          <p className="text-gray-400">There was an error loading this blog post ({slug}).</p>
-        </div>
-      </div>
-    );
-  }
+      </article>
+    </main>
+  );
 }
