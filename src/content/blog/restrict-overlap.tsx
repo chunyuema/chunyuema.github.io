@@ -1,3 +1,4 @@
+import Link from "next/link";
 import CodeBlock from "../../components/ui/CodeBlock";
 import type { BlogPost } from "../../types/blog";
 import RestrictOverlapDemo from "./restrict-overlap-demo";
@@ -91,7 +92,12 @@ str      q0, [x1]       // Store all four results`}
           load-before-store sequence.
         </p>
         <p>
-          Both Apple Clang kernels have a single path.
+          Both Apple Clang kernels have a single path. The{" "}
+          <Link className="text-zinc-100 underline underline-offset-4 hover:text-white" href="/blog/restrict-benchmark">
+            Cirrus vector triad benchmark
+          </Link>{" "}
+          shows another approach GCC takes with ordinary pointers, generating
+          both a vector path and a scalar fallback selected at runtime.
         </p>
         <p>
           <a
