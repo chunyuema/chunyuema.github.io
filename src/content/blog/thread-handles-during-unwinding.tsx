@@ -7,7 +7,8 @@ export const metadata = {
   summary:
     "An out-of-bounds access skips join() in both C++ and Rust. Follow the two handles through cleanup to see why one process aborts and the other keeps running.",
   date: "2026-12-13",
-  tags: ["C++", "Rust", "Concurrency"],
+  bucket: "programming-language-investigations",
+  pillarTag: "Observability",
 } satisfies BlogPost;
 
 export default function ThreadHandlesDuringUnwinding() {

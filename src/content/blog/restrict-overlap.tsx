@@ -9,7 +9,8 @@ export const metadata = {
   summary:
     "Step through a four-element C loop to see how one write changes the next read, and what Apple Clang generates when given restrict.",
   date: "2026-12-10",
-  tags: ["HPC", "C", "Vectorization"],
+  bucket: "programming-language-investigations",
+  pillarTag: "HPC",
 } satisfies BlogPost;
 
 export default function RestrictOverlap() {

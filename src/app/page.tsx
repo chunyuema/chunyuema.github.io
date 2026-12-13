@@ -2,7 +2,7 @@ import SiteHeader from "../components/ui/SiteHeader";
 import { blogEntries } from "../data/BlogEntry";
 import HomeContent from "./HomeContent";
 
-const blogTags = Array.from(new Set(blogEntries.flatMap(({ metadata }) => metadata.tags)));
+const blogTags = Array.from(new Set(blogEntries.map(({ metadata }) => metadata.pillarTag)));
 
 export default async function Home({
   searchParams,

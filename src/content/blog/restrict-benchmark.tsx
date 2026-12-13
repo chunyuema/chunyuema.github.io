@@ -8,7 +8,8 @@ export const metadata = {
   summary:
     "A Cirrus benchmark of GCC’s runtime alias checks, from a large array to one million short calls.",
   date: "2026-12-10",
-  tags: ["HPC", "Performance", "Vectorization"],
+  bucket: "high-performance-computing",
+  pillarTag: "HPC",
 } satisfies BlogPost;
 
 const timings = [
