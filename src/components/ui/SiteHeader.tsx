@@ -6,8 +6,7 @@ import { FiMenu, FiX } from "react-icons/fi";
 
 const homeLinks = [
   { label: "ABOUT_ME", value: "aboutMe", href: "/" },
-  { label: "EXPERIENCE", value: "experience", href: "/?tab=experience" },
-  { label: "SKILLS", value: "skills", href: "/?tab=skills" },
+  { label: "RESUME", value: "resume", href: "/resume" },
 ];
 
 export default function SiteHeader({
