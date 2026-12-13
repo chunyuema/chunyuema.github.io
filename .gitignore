@@ -22,6 +22,8 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 .next/
+/next-env.d.ts
+/AGENTS.md
 .DS_Store
 node_modules/
 
