@@ -9,7 +9,7 @@ export default function Blogs({ posts }: { posts: BlogPost[] }) {
   const [search, setSearch] = useState("");
   const query = search.trim().toLowerCase();
   const results = posts.filter((post) =>
-    [post.title, post.summary, ...post.tags].some((value) =>
+    [post.title, post.summary, post.pillarTag].some((value) =>
       value.toLowerCase().includes(query),
     ),
   );
@@ -48,13 +48,9 @@ export default function Blogs({ posts }: { posts: BlogPost[] }) {
                   </time>
                   <h2 className="text-lg font-bold text-zinc-100">{post.title}</h2>
                   <p className="mt-2 text-sm leading-relaxed text-zinc-300">{post.summary}</p>
-                  <ul aria-label="Tags" className="mt-4 flex flex-wrap gap-2">
-                    {post.tags.map((tag) => (
-                      <li key={tag} className="rounded bg-white/5 px-2 py-1 text-xs text-zinc-400">
-                        {tag}
-                      </li>
-                    ))}
-                  </ul>
+                  <span className="mt-4 inline-block rounded bg-white/5 px-2 py-1 text-xs text-zinc-400">
+                    {post.pillarTag}
+                  </span>
                 </div>
                 <HiArrowRight aria-hidden="true" className="mt-1 shrink-0 text-zinc-400 group-hover:text-white" />
               </Link>

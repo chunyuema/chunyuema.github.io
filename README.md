@@ -27,7 +27,7 @@ The project follows a modular architecture for better maintainability and scalab
 2. Register the component and its metadata in `src/data/BlogEntry.tsx`. Use a unique URL slug and a date in `YYYY-MM-DD` format.
 3. Run `npm run dev` and preview the index at `/blog` and the article at `/blog/<slug>`.
 
-The production build pre-renders registered articles. The blog index accepts a `tag` query parameter. Use the `HPC`, `Distributed Systems`, or `Observability` tag to include an article in the corresponding About Me topic. Any images or downloads can be kept under `public/` and served by the same site.
+The production build pre-renders registered articles. Set `bucket` to one of the four categories in `src/types/blog.ts` for browsing on `/blog`. Set `pillarTag` to `HPC`, `Distributed Systems`, or `Observability` to include the post in the corresponding homepage pillar's `/blog?tag=...` view. Any images or downloads can be kept under `public/` and served by the same site.
 
 ## 📄 License
 

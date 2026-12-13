@@ -4,12 +4,6 @@ import { useState } from "react";
 import Link from "next/link";
 import { FiMenu, FiX } from "react-icons/fi";
 
-const homeLinks = [
-  { label: "ABOUT_ME", value: "aboutMe", href: "/" },
-  { label: "EXPERIENCE", value: "experience", href: "/?tab=experience" },
-  { label: "SKILLS", value: "skills", href: "/?tab=skills" },
-];
-
 export default function SiteHeader({
   activeSection,
   hasBlogPosts,
@@ -18,9 +12,11 @@ export default function SiteHeader({
   hasBlogPosts: boolean;
 }) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const navItems = hasBlogPosts
-    ? [...homeLinks, { label: "BLOG", value: "blog", href: "/blog" }]
-    : homeLinks;
+  const navItems = [
+    { label: "ABOUT_ME", value: "aboutMe", href: "/" },
+    ...(hasBlogPosts ? [{ label: "BLOG", value: "blog", href: "/blog" }] : []),
+    { label: "RESUME", value: "resume", href: "/resume" },
+  ];
 
   return (
     <>

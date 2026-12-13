@@ -1,3 +1,5 @@
+"use client";
+
 import React, { useState } from "react";
 import {
   HiCode,
@@ -127,7 +129,7 @@ const Skills: React.FC = () => {
         </aside>
 
         {/* MAIN CONTENT AREA */}
-        <main className="flex-1 w-full min-w-0">
+        <div className="flex-1 w-full min-w-0">
           <div className={`glass-panel p-8 relative overflow-hidden group/main border-t-4 ${currentPillar.activeBorder} transition-all duration-500 ${currentPillar.shadow}`}>
             {/* Background Decorative Icon */}
             <div className={`absolute top-0 right-0 p-8 opacity-[0.03] pointer-events-none group-hover/main:opacity-[0.05] transition-opacity ${currentPillar.color}`}>
@@ -142,9 +144,9 @@ const Skills: React.FC = () => {
                     <HiCursorClick className="w-3 h-3" />
                     <span>{selectedTheme.id.replace(/-/g, '_')}</span>
                   </div>
-                  <h2 className="text-3xl font-black text-white uppercase tracking-tight mb-2">
+                  <h3 className="text-3xl font-black text-white uppercase tracking-tight mb-2">
                     {selectedTheme.title.split("_").join(" ")}
-                  </h2>
+                  </h3>
                   <p className="text-gray-400 max-w-xl italic text-sm leading-relaxed">
                     {selectedTheme.description}
                   </p>
@@ -191,7 +193,7 @@ const Skills: React.FC = () => {
               </div>
             </div>
           </div>
-        </main>
+        </div>
       </div>
     </div>
   );

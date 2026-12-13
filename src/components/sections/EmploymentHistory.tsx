@@ -1,3 +1,5 @@
+"use client";
+
 import React, { useState } from "react";
 import { HiBriefcase, HiX, HiChip, HiCode, HiTerminal, HiBeaker } from "react-icons/hi";
 import { FaAws } from "react-icons/fa";

@@ -5,7 +5,8 @@ export const metadata = {
   title: "NUMA Thread Placement in a CFD Solver",
   summary: "An eight-thread experiment comparing CPU placements on a 1024 × 1024 grid.",
   date: "2026-03-08",
-  tags: ["HPC", "NUMA", "Performance"],
+  bucket: "high-performance-computing",
+  pillarTag: "HPC",
 } satisfies BlogPost;
 
 const timings = [
