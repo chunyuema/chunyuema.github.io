@@ -5,7 +5,8 @@ import type { BlogPost } from "../../types/blog";
 export const metadata = {
   slug: "memory-allocation",
   title: "Measuring C++ Allocation and Placement New",
-  summary: "A small benchmark compares allocating a Data object on each iteration with constructing it in a reusable buffer.",
+  summary:
+    "A small benchmark compares allocating a Data object on each iteration with constructing it in a reusable buffer.",
   date: "2026-12-16",
   bucket: "programming-language-investigations",
   pillarTag: "HPC",
@@ -15,7 +16,9 @@ export default function MemoryAllocation() {
   return (
     <>
       <section className="space-y-3">
-        <h2 className="text-xl font-bold text-white">Two ways to create an object</h2>
+        <h2 className="text-xl font-bold text-white">
+          Two ways to create an object
+        </h2>
         <p>
           I wanted to see the time difference between allocating a small C++
           object on each iteration and constructing it repeatedly in storage
@@ -53,13 +56,15 @@ for (int i = 0; i < N; ++i) {
       <MemoryAllocationDemo />
 
       <section className="space-y-3">
-        <h2 className="text-xl font-bold text-white">Keeping the work visible</h2>
+        <h2 className="text-xl font-bold text-white">
+          Keeping the work visible
+        </h2>
         <p>
           Both loops contain an empty Clang/GCC inline assembly statement. Its
-          register input makes the object pointer visible to an opaque operation,
-          and its memory clobber tells the compiler that memory may be accessed.
-          This helps retain the allocation and initialization work at{" "}
-          <code>-O3</code>. The empty template emits no assembly instruction.
+          register input makes the object pointer visible to an opaque
+          operation, and its memory clobber tells the compiler that memory may
+          be accessed. This helps retain the allocation and initialization work
+          at <code>-O3</code>. The empty template emits no assembly instruction.
           The statement is a compiler constraint, and its placement in both
           loops affects what this benchmark measures.
         </p>
@@ -77,16 +82,19 @@ new/delete:    15.91 ns/iteration
 placement new: 0.38 ns/iteration`}</pre>
         <p>
           These are averages from one run in fixed order. They include object
-          initialization and loop overhead. Only one small object is live at
-          a time, so the ordinary allocator can reuse freed storage. The
-          placement loop reuses the same buffer and does not request storage
-          from the allocator on each iteration. Results depend on the compiler,
+          initialization and loop overhead. Only one small object is live at a
+          time, so the ordinary allocator can reuse freed storage. The placement
+          loop reuses the same buffer and does not request storage from the
+          allocator on each iteration. Results depend on the compiler,
           allocator, machine, and workload.
         </p>
         <p>
           To reproduce the experiment, run <code>./run memory-allocation</code>{" "}
           from the <code>lang-learn</code> repository root.{" "}
-          <a className="underline underline-offset-4" href="https://github.com/chunyuema/lang-learn/tree/a692e164e56c8858176b63ec02b5e930a55c381c/memory/memory-allocation">
+          <a
+            className="underline underline-offset-4"
+            href="https://github.com/chunyuema/lang-learn/tree/a692e164e56c8858176b63ec02b5e930a55c381c/memory/memory-allocation"
+          >
             Benchmark source and instructions
           </a>
         </p>

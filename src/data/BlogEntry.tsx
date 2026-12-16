@@ -12,7 +12,9 @@ import ThreadHandlesDuringUnwinding, {
   metadata as threadHandlesDuringUnwindingMetadata,
 } from "../content/blog/thread-handles-during-unwinding";
 
-import MemoryAllocation, { metadata as memoryAllocationMetadata } from "../content/blog/memory-allocation";
+import MemoryAllocation, {
+  metadata as memoryAllocationMetadata,
+} from "../content/blog/memory-allocation";
 
 export const blogEntries = [
   { metadata: memoryAllocationMetadata, Content: MemoryAllocation },
